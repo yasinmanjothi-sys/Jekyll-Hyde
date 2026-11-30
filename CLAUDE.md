@@ -57,8 +57,14 @@ components, not alternatives. Page sections are composed directly in `src/app/pa
 (`Hero`, `WeeklyEvents`, `AudioAlchemy`, `SocialGallery`, `Menu`, `WeekdaySpecials`,
 `AwardsRecognition`, `Location`, `Footer`).
 
-`src/components/Menu.backup.tsx` is a dead, unreferenced copy of `Menu.tsx` — not imported
-anywhere.
+`src/components/Menu.backup.tsx` is a dead, unreferenced copy of `Menu.tsx`, and
+`src/components/FeaturedSpecialEvent.tsx` is a dead, unreferenced promo component (hardcodes
+a path to a since-deleted archive poster) — neither is imported anywhere.
+
+`WeeklyEvents.tsx` shows a plain "Poster coming soon" text placeholder for any day with no
+archive poster (`hasPoster` check), instead of pointing at the long-dead `public/events/*.jpg`
+fallback images (those were deleted from the repo in Feb 2026; the fallback reference in code
+was never cleaned up, and only became visible once `public/archive/` was wiped).
 
 `src/middleware.ts` uses the deprecated Next.js middleware convention (Next 16 warns to
 migrate to `proxy.ts`); it currently only inspects the user agent and doesn't yet branch

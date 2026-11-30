@@ -69,6 +69,7 @@ export default function WeeklyEvents() {
                     const isEven = index % 2 !== 0;
                     const eventSlug = ((event as any).slug || event.day.toLowerCase().replace(/\s+/g, '-')) as keyof typeof archivePosters;
                     const archiveImages = archivePosters[eventSlug] || [];
+                    const hasPoster = Boolean((event as any).posterImage) || archiveImages.length > 0;
                     const displayImage = (event as any).posterImage || (archiveImages.length > 0 ? archiveImages[0].image : event.image);
                     const displayTime = (event as any).posterTime || (archiveImages.length > 0 && archiveImages[0].time) || event.time;
                     const isFirstOfSlug = EVENTS.findIndex((e) => ((e as any).slug || e.day.toLowerCase().replace(/\s+/g, '-')) === eventSlug) === index;
@@ -86,7 +87,16 @@ export default function WeeklyEvents() {
 
                                 {/* Image Section */}
                                 <div className="w-full md:w-1/2 h-[50vh] md:h-[80vh] relative transition-all duration-700 group overflow-hidden bg-zinc-950 flex items-center justify-center p-4">
-                                    {displayImage.toLowerCase().endsWith('.mp4') || displayImage.toLowerCase().endsWith('.webm') ? (
+                                    {!hasPoster ? (
+                                        <div className="flex flex-col items-center gap-2 text-center">
+                                            <span className="font-gothic text-3xl md:text-4xl text-zinc-600 uppercase tracking-widest">
+                                                {event.day}
+                                            </span>
+                                            <span className="font-mono text-xs text-zinc-700 uppercase tracking-widest">
+                                                Poster coming soon
+                                            </span>
+                                        </div>
+                                    ) : displayImage.toLowerCase().endsWith('.mp4') || displayImage.toLowerCase().endsWith('.webm') ? (
                                         <video
                                             src={displayImage}
                                             className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700 ease-out"
