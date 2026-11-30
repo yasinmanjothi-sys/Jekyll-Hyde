@@ -73,19 +73,14 @@ export default function AudioAlchemy() {
                             >
                                 {/* Video Preview Container */}
                                 <div className="w-full aspect-[9/16] md:aspect-video relative bg-zinc-900 border border-zinc-800 overflow-hidden transition-all duration-300 group-hover:border-zinc-500 mb-4">
-                                    <video
-                                        src={set.previewVideoPath}
-                                        autoPlay
-                                        muted
-                                        loop
-                                        playsInline
-                                        className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+                                    <iframe
+                                        className="absolute inset-0 w-full h-full pointer-events-none scale-[1.05]"
+                                        src={`https://www.youtube.com/embed/${set.youtubeId}?autoplay=1&mute=1&loop=1&controls=0&playlist=${set.youtubeId}&rel=0&modestbranding=1&playsinline=1${set.youtubeStartTime ? `&start=${set.youtubeStartTime}` : ''}`}
+                                        allow="autoplay; encrypted-media"
+                                        title={set.title}
                                     />
 
-                                    {/* Subtle Overlay / Gradient (Optional, just for the hover play button now) */}
-                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
-
-                                    {/* Play Button Indicator Centered on Hover */}
+                                    {/* Play Button Indicator on Hover */}
                                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                         <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center transform scale-90 group-hover:scale-100 transition-all duration-300">
                                             <Play className="w-6 h-6 md:w-8 md:h-8 text-white ml-1 md:ml-2 fill-white" />

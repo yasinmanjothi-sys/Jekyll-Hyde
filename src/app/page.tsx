@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import AwardsRecognition from "@/components/AwardsRecognition";
 import Menu from "@/components/Menu";
+import WeekdaySpecials from "@/components/WeekdaySpecials";
 import WeeklyEvents from "@/components/WeeklyEvents";
 import Location from "@/components/Location";
 import Footer from "@/components/Footer";
@@ -21,6 +22,7 @@ export default function Home() {
       <AudioAlchemy />
       <SocialGallery />
       <Menu />
+      <WeekdaySpecials />
       <AwardsRecognition />
       <Location />
       <Footer />

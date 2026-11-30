@@ -4,7 +4,7 @@ const path = require('path');
 const archiveDir = path.join(__dirname, '../public/archive');
 const outputFile = path.join(__dirname, '../src/lib/posters-data.ts');
 
-const events = ['wednesday', 'thursday', 'friday', 'saturday', 'closing-rituals', 'collaboration-events'];
+const events = ['tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'closing-rituals', 'collaboration-events'];
 
 const archiveData = {};
 
@@ -68,7 +68,7 @@ export interface ArchivePoster {
     image: string;
 }
 
-export type EventSlug = 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'closing-rituals' | 'collaboration-events';
+export type EventSlug = 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'closing-rituals' | 'collaboration-events';
 
 export const archivePosters: Record<EventSlug, ArchivePoster[]> = ${JSON.stringify(archiveData, null, 4)};
 `;

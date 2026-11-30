@@ -9,39 +9,31 @@ import SpecialCollab from "./SpecialCollab";
 const EVENTS = [
     {
         day: "Wednesday",
-        title: "Jekyll & Hyde Turns One",
-        description: "Wednesday – Jekyll & Hyde Turns One\nThis Wednesday ✨\n\nA year of great drinks, good company, and a community that has made our space what it is. Thank you for being part of the journey so far. We have more coming. ✨\n\nTo mark the occasion, we're unveiling the next chapter of J&H: a refreshed food and cocktail menu, months in the making. Expect bold flavours, carefully crafted pairings, and original cocktails inspired by African spirits, herbs, and spices that celebrate local culture and heritage.\n\nDJ Chopstick will be on the decks spinning your favourite 80s and 90s classics.\n\nJoin us this Wednesday and be among the first to experience it. 🖤",
-        time: "From 6:00 PM",
+        title: "Midweek Blend",
+        description: "A fluid midweek session where DJ sets intertwine with live instrumentation. Designed for after-work drinks that ease you into the night.\n\nMusic by DJ Chopstick & Keyboardist, 8PM till late.",
+        time: "From 8:00 PM",
         image: "/events/wednesday.jpg"
     },
     {
         day: "Thursday",
-        title: "Groove Town",
-        description: "An evening dedicated to live music, soulful vocals, and effortless groove. From smooth classic covers to funk-leaning rhythms and expressive individual to band sets, Thursdays are warm, social, and musically rich, the perfect build towards the weekend.",
-        time: "From 9:30 PM",
+        title: "Thursday Live",
+        description: "Thursday Live: Nairobi's Night of Live Music and Dance\n\nIn partnership with Jos Lyon Dance Events — 7PM complementary salsa class, then live band and DJ set alternating all night long.",
+        time: "From 7:00 PM",
         image: "/events/thursday.jpg"
     },
     {
         day: "Friday",
         title: "Pop Culture",
-        description: "A high-energy atmosphere built around recognisable anthems and dancefloor favourites. Expect popular hits, playful pop edits, disco-leaning cuts, and crowd-driven selections that keep the room vibrant all night. It's familiar, fun, and unapologetically feel-good.",
-        time: "From 6:00 PM",
+        description: "Pop Culture: Fridays at Jekyll & Hyde\n\nAll your favourite anthems, unapologetically loud.\n\nMusic by: PMAC",
+        time: "From 9:00 PM",
         image: "/events/friday.jpg"
     },
     {
         day: "Saturday",
         title: "Sacrosanct",
-        description: "Our flagship Saturday night. The biggest lineup of the week, peak-time energy, and a dancefloor that doesn't stop. Expect a full night of curated DJ sets taking you deep into the early hours.",
+        description: "Our flagship Saturday night. The biggest lineup of the week, peak-time energy, and a dancefloor that doesn't stop. Expect a full night of curated DJ sets taking you deep into the early hours.\n\nMusic by Domino One.",
         time: "From 9:00 PM",
         image: "/events/saturday.jpg"
-    },
-    {
-        day: "Signature Event",
-        title: "Closing Rituals",
-        slug: "closing-rituals",
-        description: "Our signature end-of-month gathering. A bigger lineup, sunset-to-late-night energy, and an open-terrace atmosphere that brings the community together. Expect extended sets, elevated production, and a packed dancefloor, all with free entry.",
-        time: "From 6:00 PM",
-        image: "/events/closing-rituals.jpg"
     }
 ];
 
@@ -77,10 +69,13 @@ export default function WeeklyEvents() {
                     const isEven = index % 2 !== 0;
                     const eventSlug = ((event as any).slug || event.day.toLowerCase().replace(/\s+/g, '-')) as keyof typeof archivePosters;
                     const archiveImages = archivePosters[eventSlug] || [];
-                    const displayImage = archiveImages.length > 0 ? archiveImages[0].image : event.image;
+                    const displayImage = (event as any).posterImage || (archiveImages.length > 0 ? archiveImages[0].image : event.image);
+                    const displayTime = (event as any).posterTime || (archiveImages.length > 0 && archiveImages[0].time) || event.time;
+                    const isFirstOfSlug = EVENTS.findIndex((e) => ((e as any).slug || e.day.toLowerCase().replace(/\s+/g, '-')) === eventSlug) === index;
+                    const anchorId = isFirstOfSlug ? `event-${eventSlug}` : `event-${eventSlug}-${index}`;
 
                     return (
-                        <div key={event.day} id={`event-${eventSlug}`} className="scroll-mt-32">
+                        <div key={`${event.day}-${index}`} id={anchorId} className="scroll-mt-32">
                             <motion.div
                                 initial={{ opacity: 0, y: 50 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -140,12 +135,12 @@ export default function WeeklyEvents() {
                                         <div className="mt-4 pb-12 md:pb-0 border-b border-zinc-800 md:border-none w-full flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
                                             <div className="inline-block border border-burgundy/50 px-4 py-2 rounded-full">
                                                 <span className="font-mono text-burgundy text-sm tracking-widest uppercase">
-                                                    {(archiveImages.length > 0 && archiveImages[0].time) ? archiveImages[0].time : event.time}
+                                                    {displayTime}
                                                 </span>
                                             </div>
 
                                             <Link
-                                                href={`/archive/${event.day.toLowerCase().replace(/\s+/g, '-')}`}
+                                                href={`/archive/${eventSlug}`}
                                                 className="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors"
                                             >
                                                 <span className="font-mono text-xs uppercase tracking-widest border-b border-transparent group-hover:border-white transition-colors">

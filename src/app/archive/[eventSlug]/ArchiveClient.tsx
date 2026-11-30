@@ -8,6 +8,7 @@ import { ArrowLeft, X } from "lucide-react";
 import { archivePosters, EventSlug, ArchivePoster } from "@/lib/posters-data";
 
 const eventInfo: Record<string, { title: string, subtitle: string }> = {
+    tuesday: { title: "InterNations Get-Together", subtitle: "Past Events" },
     wednesday: { title: "Midweek Blend", subtitle: "Past Events" },
     thursday: { title: "Groove Town", subtitle: "Past Events" },
     friday: { title: "Pop Culture", subtitle: "Past Events" },

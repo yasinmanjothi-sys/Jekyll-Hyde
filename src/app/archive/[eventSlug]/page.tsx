@@ -3,6 +3,7 @@ import ArchiveClient from "./ArchiveClient";
 
 export function generateStaticParams() {
     return [
+        { eventSlug: 'tuesday' },
         { eventSlug: 'wednesday' },
         { eventSlug: 'thursday' },
         { eventSlug: 'friday' },

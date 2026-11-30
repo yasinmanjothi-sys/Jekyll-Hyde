@@ -22,6 +22,7 @@ export default function NavigationBar() {
 
     const navLinks = [
         { name: "Menu", href: "/#menu" },
+        { name: "Weekday Specials", href: "/#weekday-specials" },
         { name: "Our Story", href: "/about" },
         { name: "Events This Week", href: "/#events" },
         { name: "Audio Alchemy", href: "/#audio" },
